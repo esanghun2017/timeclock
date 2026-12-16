@@ -226,8 +226,14 @@ function countdown(){
   if(now>=en){
     $('cdLbl').textContent='Quitting time!'; $('cdNum').textContent='Go home 🎉'; $('cdBar').style.width='100%'; return;
   }
+  if(now<st){                                   // before 9:00: wait, don't count yet
+    const full=en-st;
+    $('cdLbl').textContent=`Countdown starts at ${to12(to24(S.schedule.start))}`;
+    $('cdNum').textContent=`${pad(Math.floor(full/3600))}:${pad(Math.floor(full%3600/60))}:00`;
+    $('cdBar').style.width='0%'; return;
+  }
   const left=en-now;
-  $('cdLbl').textContent= now<st ? `Workday starts at ${to12(to24(S.schedule.start))} · until home` : 'Time until home';
+  $('cdLbl').textContent='Time until home';
   $('cdNum').textContent=`${pad(Math.floor(left/3600))}:${pad(Math.floor(left%3600/60))}:${pad(left%60)}`;
   $('cdBar').style.width=Math.max(0,Math.min(100,(now-st)/(en-st)*100))+'%';
 }
