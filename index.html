@@ -100,9 +100,12 @@
   <div class="card hide" id="keyCard">
     <h2>Connect to your sheet</h2>
     <div class="muted">Type the secret key you put in the Apps Script. It stays on this phone only.</div>
-    <label>Secret key</label>
-    <input id="keyInput" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
-    <div class="btns"><button class="save" id="keySave">Connect</button></div>
+    <label for="linkShow">Apps Script link</label>
+    <input id="linkShow" type="text" readonly>
+    <label for="keyInput">Secret key</label>
+    <input id="keyInput" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="-webkit-text-security:disc">
+    <button class="sec" id="keySee" type="button">Show key</button>
+    <div class="btns"><button class="cancel hide" id="keyBack" type="button">Cancel</button><button class="save" id="keySave">Connect</button></div>
   </div>
 
   <div id="main" class="hide">
@@ -144,7 +147,7 @@
       <div class="muted" id="schedText"></div>
     </div>
 
-    <div class="foot"><button class="link" id="forget">Disconnect this phone</button></div>
+    <div class="foot"><button class="link" id="keyOpen">Link and key</button> <button class="link" id="forget">Disconnect this phone</button></div>
   </div>
 </div>
 
@@ -390,7 +393,12 @@ $('eDel').onclick=async()=>{
 };
 
 /* ===== Start ===== */
-function showKey(msg){ $('main').classList.add('hide'); $('keyCard').classList.remove('hide');
+function seeKey(on){ $('keyInput').style.webkitTextSecurity=on?'none':'disc'; $('keySee').textContent=on?'Hide key':'Show key'; }
+$('keySee').onclick=()=>seeKey($('keySee').textContent==='Show key');
+$('keyOpen').onclick=()=>{ showKey(''); $('keyBack').classList.remove('hide'); scrollTo(0,0); };
+$('keyBack').onclick=()=>{ $('keyCard').classList.add('hide'); $('main').classList.remove('hide'); };
+function showKey(msg){ $('linkShow').value=API_URL; $('keyInput').value=getKey()||''; seeKey(false); $('keyBack').classList.add('hide');
+  $('main').classList.add('hide'); $('keyCard').classList.remove('hide');
   if(msg) toast(msg); }
 function start(){
   key=getKey();
